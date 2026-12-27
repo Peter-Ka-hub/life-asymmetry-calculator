@@ -30,6 +30,18 @@ npm run build      # statyczny build produkcyjny (dist/)
 └── tests/                 # Testy automatyczne Vitest
 ```
 
+## Publikacja (Cloudflare Pages i GitHub Pages)
+
+Aplikacja jest w 100% statycznym buildem (katalog `dist/`), bez backendu i bez wymagań serwerowych.
+
+- **Polecenie builda:** `npm test && npm run typecheck && npm run build`
+- **Katalog wyjściowy:** `dist`
+- **Ścieżka bazowa (`VITE_BASE_PATH`):**
+  - domyślnie `./` — ten sam build działa zarówno pod subdomeną, jak i w podkatalogu (np. `/<nazwa-repo>/` na GitHub Pages),
+  - dla dedykowanej subdomeny można ustawić `VITE_BASE_PATH=/`.
+- **Cloudflare Pages:** połącz repozytorium, ustaw polecenie builda powyżej, katalog `dist` (opcjonalnie `VITE_BASE_PATH=/`); nagłówki bezpieczeństwa i CSP są dostarczane automatycznie z `public/_headers`.
+- **GitHub Pages:** gotowy workflow `.github/workflows/deploy-pages.yml` buduje i publikuje aplikację po wypchnięciu zmian na gałąź `main` (w ustawieniach repozytorium włącz *Settings → Pages → Source: GitHub Actions*).
+
 ## Prywatność i zastrzeżenie
 
 - Wszystkie obliczenia działają **w 100% lokalnie w przeglądarce (in-memory)** — bez backendu, kont, analityki, plików cookie i zapisu w `localStorage`.
